@@ -15,6 +15,24 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="academic-cap" :href="route('school')" :current="request()->routeIs('school')" wire:navigate>
+                        {{ __('School') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="musical-note" :href="route('piano')" :current="request()->routeIs('piano')" wire:navigate>
+                        {{ __('Piano') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="fire" :href="route('fitness')" :current="request()->routeIs('fitness')" wire:navigate>
+                        {{ __('Fitness') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="code-bracket" :href="route('development')" :current="request()->routeIs('development')" wire:navigate>
+                        {{ __('Development') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="banknotes" :href="route('finance')" :current="request()->routeIs('finance')" wire:navigate>
+                        {{ __('Finance') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="check-circle" :href="route('productivity')" :current="request()->routeIs('productivity')" wire:navigate>
+                        {{ __('Productivity') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
