@@ -2,13 +2,47 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         @include('partials.head')
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+        {{-- Het System-thema is altijd donker --}}
+        <script>
+            document.documentElement.classList.add('dark');
+            window.Flux.applyAppearance = () => document.documentElement.classList.add('dark');
+        </script>
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+    <body class="system-bg min-h-screen">
+        <flux:sidebar sticky collapsible="mobile" class="system-sidebar border-e">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
+
+            {{-- Player-profiel: level stijgt elke 10 afgeronde taken --}}
+            @php
+                $completedTasks = auth()->user()->tasks()->whereNotNull('completed_at')->count();
+                $level = intdiv($completedTasks, 10) + 1;
+                $xp = $completedTasks % 10;
+            @endphp
+            <div class="system-panel mx-1 flex flex-col items-center gap-3 px-4 py-5">
+                <span class="system-label">[ Player ]</span>
+                <div class="rounded-full p-0.5 shadow-[0_0_16px_rgb(56_189_248/0.5)] ring-2 ring-sky-400/60">
+                    <flux:avatar size="xl" circle color="blue" :name="auth()->user()->name" :initials="auth()->user()->initials()" />
+                </div>
+                <div class="text-center">
+                    <p class="system-title text-lg">{{ auth()->user()->name }}</p>
+                    <p class="text-sm text-slate-400">{{ auth()->user()->email }}</p>
+                </div>
+                <div class="w-full space-y-1.5">
+                    <div class="flex items-center justify-between font-[family-name:var(--font-system)] text-sm font-semibold uppercase tracking-widest">
+                        <span class="text-sky-400">Lv. {{ $level }}</span>
+                        <span class="text-slate-400">{{ $xp }}/10 XP</span>
+                    </div>
+                    <div class="system-bar"><div style="width: {{ $xp * 10 }}%"></div></div>
+                </div>
+            </div>
 
             <flux:sidebar.nav>
                 <flux:sidebar.group :heading="__('Platform')" class="grid">
@@ -52,7 +86,7 @@
         </flux:sidebar>
 
         <!-- Mobile User Menu -->
-        <flux:header class="lg:hidden">
+        <flux:header class="system-sidebar border-b lg:hidden">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
             <flux:spacer />
