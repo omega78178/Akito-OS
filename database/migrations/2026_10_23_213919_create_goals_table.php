@@ -20,7 +20,7 @@ return new class extends Migration
             $table->integer('current_value')->default(0);
             $table->string('unit')->nullable();
             $table->date('deadline')->nullable();
-            $table->integer('status');
+            $table->string('status')->default('active'); // active, paused of completed
             $table->timestamp('completed_at')->nullable();
             $table->timestamps();
         });

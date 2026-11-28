@@ -11,7 +11,16 @@ class Task extends Model
 {
     /** @use HasFactory<TaskFactory> */
     use HasFactory;
-    protected $fillable = ['name', 'description', 'due_date', 'completed_at', 'goal_id'];
+
+    protected $fillable = [
+        'goal_id',
+        'area',
+        'title',
+        'due_date',
+        'priority',
+        'estimated_minutes',
+        'completed_at',
+    ];
 
     protected function casts(): array
     {
@@ -24,5 +33,10 @@ class Task extends Model
     public function goal(): BelongsTo
     {
         return $this->belongsTo(Goal::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

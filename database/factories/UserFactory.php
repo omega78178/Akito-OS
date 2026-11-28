@@ -42,9 +42,15 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
-
-    /**
-     * Indicate that the model has two-factor authentication configured.
-     */
-    public function withTwoFactor(): static {}
 }
+//Fakedata voor maken van user
+
+//php artisan tinker
+//$me = App\Models\User::where('email', 'alex2007nguyen@hotmail.com')->first();
+//App\Models\Goal::factory(4)->for($me)->create();
+//App\Models\Task::factory(25)->for($me)->create();
+/**
+ * Indicate that the model has two-factor authentication configured.
+ */
+//    public function withTwoFactor(): static {}
+// }

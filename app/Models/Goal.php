@@ -11,7 +11,16 @@ class Goal extends Model
 {
     /** @use HasFactory<GoalFactory> */
     use HasFactory;
-    protected $fillable = ['user_id', 'area', 'title'];
+    protected $fillable = [
+        'area',
+        'title',
+        'target_value',
+        'current_value',
+        'unit',
+        'deadline',
+        'status',
+        'completed_at',
+    ];
 
     protected function casts(): array
     {
